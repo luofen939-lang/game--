@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/environment_region_art.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/environment/commercial/bus_stop.svg" id="2_bus"]
+
+[node name="CommercialSet" type="Node2D"]
+z_index = -6
+script = ExtResource("1_art")
+region_kind = 3
+
+[node name="BusStop" type="Sprite2D" parent="."]
+texture = ExtResource("2_bus")
+position = Vector2(1100, 442)
+scale = Vector2(0.42, 0.42)

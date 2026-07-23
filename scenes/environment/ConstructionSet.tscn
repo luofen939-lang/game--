@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/environment_region_art.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/environment/construction/traffic_cone.svg" id="2_cone"]
+
+[node name="ConstructionSet" type="Node2D"]
+z_index = -6
+script = ExtResource("1_art")
+region_kind = 2
+
+[node name="TrafficCone" type="Sprite2D" parent="."]
+texture = ExtResource("2_cone")
+position = Vector2(1350, 520)
+scale = Vector2(0.34, 0.34)

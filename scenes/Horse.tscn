@@ -1,0 +1,161 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/horse.gd" id="1_horse"]
+[ext_resource type="Script" path="res://scripts/feedback/character_feedback.gd" id="2_feedback"]
+[ext_resource type="Script" path="res://scripts/characters/horse_animation_controller.gd" id="3_animation"]
+[ext_resource type="Script" path="res://scripts/characters/round_character_body.gd" id="4_round_body"]
+
+[sub_resource type="RectangleShape2D" id="HorseBodyShape"]
+size = Vector2(44, 68)
+
+[sub_resource type="RectangleShape2D" id="KickAreaShape"]
+size = Vector2(72, 72)
+
+[node name="Horse" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_horse")
+move_speed = 250.0
+jump_velocity = -490.0
+left_action = "horse_left"
+right_action = "horse_right"
+jump_action = "horse_jump"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("HorseBodyShape")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="FeedbackRoot" type="Node2D" parent="Visual"]
+
+[node name="FacingRoot" type="Node2D" parent="Visual/FeedbackRoot"]
+
+[node name="AnimationRoot" type="Node2D" parent="Visual/FeedbackRoot/FacingRoot"]
+
+[node name="Tail" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(-21, 1)
+polygon = PackedVector2Array(1, -5, -9, -5, -18, 1, -10, 5, 1, 5)
+color = Color(0.31, 0.18, 0.12, 1)
+
+[node name="TailTip" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Tail"]
+position = Vector2(-16, 1)
+polygon = PackedVector2Array(-5, -5, 3, -4, 6, 0, 3, 5, -5, 5, -8, 0)
+color = Color(0.18, 0.13, 0.11, 1)
+
+[node name="RearLeg" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(-12, 15)
+polygon = PackedVector2Array(-7, -2, 5, -2, 7, 2, 6, 16, 3, 20, -4, 20, -7, 16, -8, 2)
+color = Color(0.12, 0.2, 0.34, 1)
+
+[node name="Shoe" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/RearLeg"]
+position = Vector2(0, 19)
+polygon = PackedVector2Array(-6, -3, 5, -3, 9, 0, 7, 5, -7, 5, -9, 1)
+color = Color(0.11, 0.13, 0.16, 1)
+
+[node name="FrontLeg" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(12, 15)
+polygon = PackedVector2Array(-5, -2, 7, -2, 8, 2, 7, 16, 4, 20, -3, 20, -6, 16, -7, 2)
+color = Color(0.15, 0.28, 0.47, 1)
+
+[node name="Shoe" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/FrontLeg"]
+position = Vector2(0, 19)
+polygon = PackedVector2Array(-6, -3, 5, -3, 10, 0, 8, 5, -7, 5, -9, 1)
+color = Color(0.11, 0.13, 0.16, 1)
+
+[node name="Body" type="Node2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+script = ExtResource("4_round_body")
+role = "horse"
+suit_color = Color(0.15, 0.34, 0.58, 1)
+tie_color = Color(0.95, 0.34, 0.22, 1)
+
+[node name="Mane" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(-11, -28)
+polygon = PackedVector2Array(-9, 4, -8, -5, -3, -11, 0, -5, 5, -13, 8, -4, 12, -8, 12, 5, 3, 10, -6, 9)
+color = Color(0.25, 0.15, 0.11, 1)
+
+[node name="Muzzle" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(18, -13)
+polygon = PackedVector2Array(-10, -9, -5, -13, 6, -13, 12, -8, 13, 2, 8, 8, -4, 9, -11, 4)
+color = Color(0.96, 0.81, 0.58, 1)
+
+[node name="MuzzleHighlight" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Muzzle"]
+polygon = PackedVector2Array(-7, -7, -3, -10, 4, -10, 6, -7, -2, -5)
+color = Color(1, 0.94, 0.76, 0.72)
+
+[node name="Nostril" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Muzzle"]
+position = Vector2(6, -1)
+polygon = PackedVector2Array(-2, -1, 1, -2, 3, 0, 1, 2, -2, 1)
+color = Color(0.32, 0.2, 0.16, 1)
+
+[node name="Smile" type="Line2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Muzzle"]
+points = PackedVector2Array(1, 4, 4, 6, 8, 4)
+width = 1.5
+default_color = Color(0.35, 0.21, 0.17, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Ear" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(11, -29)
+polygon = PackedVector2Array(-7, 3, -7, -4, -3, -13, 2, -15, 7, -10, 8, -2, 4, 4)
+color = Color(0.43, 0.25, 0.16, 1)
+
+[node name="EarInner" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Ear"]
+polygon = PackedVector2Array(-3, -1, -2, -8, 1, -11, 4, -7, 4, -1)
+color = Color(0.92, 0.5, 0.43, 1)
+
+[node name="Eye" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(10, -22)
+polygon = PackedVector2Array(-5, 0, -4, -5, 0, -8, 5, -6, 7, -1, 6, 5, 2, 8, -3, 6)
+color = Color(1, 0.99, 0.94, 1)
+
+[node name="Pupil" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Eye"]
+position = Vector2(2, 0)
+polygon = PackedVector2Array(-3, -4, 1, -5, 4, -2, 4, 3, 1, 5, -3, 3, -4, -1)
+color = Color(0.08, 0.11, 0.13, 1)
+
+[node name="Glint" type="Polygon2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot/Eye/Pupil"]
+position = Vector2(1, -2)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+color = Color(1, 1, 1, 1)
+
+[node name="RopeHandAnchor" type="Marker2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+position = Vector2(23, 15)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual/FeedbackRoot/FacingRoot/AnimationRoot"]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationController" type="Node" parent="."]
+script = ExtResource("3_animation")
+role_name = &"horse"
+heavy_land_threshold = 650.0
+
+[node name="Feedback" type="Node2D" parent="."]
+script = ExtResource("2_feedback")
+role_name = &"horse"
+landing_weight = 0.9
+trail_color = Color(0.89, 0.53, 0.25, 0.42)
+
+[node name="Trail" type="Line2D" parent="Feedback"]
+top_level = true
+z_index = -1
+width = 13.0
+default_color = Color(0.89, 0.53, 0.25, 0.42)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="KickArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KickArea"]
+shape = SubResource("KickAreaShape")
+
+[node name="KickIndicator" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(0, -28, 58, -22, 75, 0, 58, 22, 0, 28)
+color = Color(1, 0.43, 0.2, 0.42)
+z_index = 5

@@ -1,0 +1,129 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://ui/themes/game_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/settings_panel.gd" id="2_settings"]
+[ext_resource type="Script" path="res://scripts/ui/animated_button.gd" id="3_button"]
+
+[node name="SettingsPanel" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_settings")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.025, 0.045, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelCard" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(570, 620)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/PanelCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="Content" type="VBoxContainer" parent="Center/PanelCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="Center/PanelCard/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.28, 1)
+theme_override_font_sizes/font_size = 30
+text = "工位设置"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/PanelCard/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.82, 1)
+text = "调好状态，再继续当优秀牛马"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="Center/PanelCard/Margin/Content"]
+layout_mode = 2
+text = "主音量"
+
+[node name="MasterSlider" type="HSlider" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 100.0
+value = 80.0
+
+[node name="MusicLabel" type="Label" parent="Center/PanelCard/Margin/Content"]
+layout_mode = 2
+text = "音乐音量"
+
+[node name="MusicSlider" type="HSlider" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 100.0
+value = 75.0
+
+[node name="SFXLabel" type="Label" parent="Center/PanelCard/Margin/Content"]
+layout_mode = 2
+text = "音效音量"
+
+[node name="SFXSlider" type="HSlider" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 100.0
+value = 85.0
+
+[node name="FullscreenCheck" type="CheckButton" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "全屏模式（关闭时为窗口模式）"
+
+[node name="ScreenShakeCheck" type="CheckButton" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "摄像机震动"
+
+[node name="TutorialEnabledCheck" type="CheckButton" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "教学提示"
+
+[node name="ResetTutorialButton" type="Button" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "重新显示全部教学"
+script = ExtResource("3_button")
+
+[node name="Spacer" type="Control" parent="Center/PanelCard/Margin/Content"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/PanelCard/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "保存并返回"
+script = ExtResource("3_button")
+press_sound = &"ui_back"

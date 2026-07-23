@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/environment_region_art.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/street_lamp.svg" id="2_lamp"]
+
+[node name="ResidentialSet" type="Node2D"]
+z_index = -6
+script = ExtResource("1_art")
+region_kind = 0
+
+[node name="StreetLamp" type="Sprite2D" parent="."]
+texture = ExtResource("2_lamp")
+position = Vector2(625, 438)
+scale = Vector2(0.42, 0.42)

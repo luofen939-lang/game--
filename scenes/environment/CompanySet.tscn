@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/environment_region_art.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/environment/company/company_sign.svg" id="2_sign"]
+
+[node name="CompanySet" type="Node2D"]
+z_index = -6
+script = ExtResource("1_art")
+region_kind = 5
+
+[node name="CompanySign" type="Sprite2D" parent="."]
+texture = ExtResource("2_sign")
+position = Vector2(1040, 165)
+scale = Vector2(0.48, 0.48)

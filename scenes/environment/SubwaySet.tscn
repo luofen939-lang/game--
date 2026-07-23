@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/environment_region_art.gd" id="1_art"]
+[ext_resource type="Texture2D" path="res://assets/environment/subway/metro_sign.svg" id="2_metro"]
+
+[node name="SubwaySet" type="Node2D"]
+z_index = -6
+script = ExtResource("1_art")
+region_kind = 4
+
+[node name="MetroSign" type="Sprite2D" parent="."]
+texture = ExtResource("2_metro")
+position = Vector2(80, 350)
+scale = Vector2(0.48, 0.48)

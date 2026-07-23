@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/environment_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/environment/environment_art_layer.gd" id="2_layer"]
+[ext_resource type="Script" path="res://scripts/environment/environment_effect.gd" id="3_effect"]
+[ext_resource type="Script" path="res://scripts/environment/environment_audio.gd" id="4_audio"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ResidentialSet.tscn" id="5_residential"]
+[ext_resource type="PackedScene" path="res://scenes/environment/AlleySet.tscn" id="6_alley"]
+[ext_resource type="PackedScene" path="res://scenes/environment/ConstructionSet.tscn" id="7_construction"]
+[ext_resource type="PackedScene" path="res://scenes/environment/CommercialSet.tscn" id="8_commercial"]
+[ext_resource type="PackedScene" path="res://scenes/environment/SubwaySet.tscn" id="9_subway"]
+[ext_resource type="PackedScene" path="res://scenes/environment/CompanySet.tscn" id="10_company"]
+[ext_resource type="Texture2D" path="res://assets/environment/sky/morning_sun.svg" id="11_sun"]
+
+[node name="EnvironmentArt" type="Node2D"]
+script = ExtResource("1_controller")
+
+[node name="SkyLayer" type="Node2D" parent="."]
+z_index = -100
+script = ExtResource("2_layer")
+layer_kind = 0
+
+[node name="MorningSun" type="Sprite2D" parent="SkyLayer"]
+texture = ExtResource("11_sun")
+position = Vector2(420, 80)
+scale = Vector2(0.85, 0.85)
+
+[node name="FarBackground" type="Parallax2D" parent="."]
+z_index = -90
+
+[node name="FarCityArt" type="Node2D" parent="FarBackground"]
+script = ExtResource("2_layer")
+layer_kind = 1
+
+[node name="MidBackground" type="Parallax2D" parent="."]
+z_index = -70
+
+[node name="MidCityArt" type="Node2D" parent="MidBackground"]
+script = ExtResource("2_layer")
+layer_kind = 2
+
+[node name="GameplayDecoration" type="Node2D" parent="."]
+
+[node name="ResidentialSet" parent="GameplayDecoration" instance=ExtResource("5_residential")]
+
+[node name="AlleySet" parent="GameplayDecoration" instance=ExtResource("6_alley")]
+position = Vector2(700, 0)
+
+[node name="ConstructionSet" parent="GameplayDecoration" instance=ExtResource("7_construction")]
+position = Vector2(1700, 0)
+
+[node name="CommercialSet" parent="GameplayDecoration" instance=ExtResource("8_commercial")]
+position = Vector2(3000, 0)
+
+[node name="SubwaySet" parent="GameplayDecoration" instance=ExtResource("9_subway")]
+position = Vector2(4300, 0)
+
+[node name="CompanySet" parent="GameplayDecoration" instance=ExtResource("10_company")]
+position = Vector2(5300, 0)
+
+[node name="GroundVisuals" type="Node2D" parent="."]
+z_index = -4
+script = ExtResource("2_layer")
+layer_kind = 4
+
+[node name="PropVisuals" type="Node2D" parent="."]
+
+[node name="Foreground" type="Parallax2D" parent="."]
+z_index = -2
+
+[node name="NearDecorationArt" type="Node2D" parent="Foreground"]
+script = ExtResource("2_layer")
+layer_kind = 3
+
+[node name="EnvironmentEffects" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("3_effect")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = -35
+script = ExtResource("2_layer")
+layer_kind = 5
+
+[node name="EnvironmentAudio" type="Node" parent="."]
+script = ExtResource("4_audio")

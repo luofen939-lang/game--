@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://ui/themes/game_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/timer_display.gd" id="2_timer"]
+
+[node name="TimerDisplay" type="PanelContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 100)
+theme = ExtResource("1_theme")
+script = ExtResource("2_timer")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Caption" type="Label" parent="Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.77, 0.87, 1)
+theme_override_font_sizes/font_size = 15
+text = "距离迟到还有"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.42, 1)
+theme_override_font_sizes/font_size = 30
+text = "15:00"
+horizontal_alignment = 1
+
+[node name="TimeProgress" type="ProgressBar" parent="Margin/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 900.0
+value = 900.0
+show_percentage = false

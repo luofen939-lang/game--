@@ -1,0 +1,177 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" path="res://ui/themes/game_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TimerDisplay.tscn" id="3_timer"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="4_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ResultOverlay.tscn" id="5_result"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsPanel.tscn" id="6_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TutorialOverlay.tscn" id="7_tutorial"]
+
+[node name="GameHUD" type="CanvasLayer"]
+unique_name_in_owner = true
+layer = 10
+process_mode = 3
+script = ExtResource("2_hud")
+
+[node name="HUDRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="SafeArea" type="MarginContainer" parent="HUDRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="TopRow" type="HBoxContainer" parent="HUDRoot/SafeArea"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="PlayerPanel" type="PanelContainer" parent="HUDRoot/SafeArea/TopRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="HUDRoot/SafeArea/TopRow/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.73, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "通勤搭子状态"
+
+[node name="HorseRow" type="HBoxContainer" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="Avatar" type="ColorRect" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content/HorseRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+color = Color(0.63, 0.39, 0.21, 1)
+
+[node name="Name" type="Label" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content/HorseRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "  马"
+
+[node name="HorseState" type="Label" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content/HorseRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "赶路中"
+horizontal_alignment = 2
+
+[node name="CowRow" type="HBoxContainer" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content"]
+layout_mode = 2
+
+[node name="Avatar" type="ColorRect" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content/CowRow"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+color = Color(0.92, 0.91, 0.86, 1)
+
+[node name="Name" type="Label" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content/CowRow"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "  牛"
+
+[node name="CowState" type="Label" parent="HUDRoot/SafeArea/TopRow/PlayerPanel/Margin/Content/CowRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "赶路中"
+horizontal_alignment = 2
+
+[node name="TimerCenter" type="CenterContainer" parent="HUDRoot/SafeArea/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerDisplay" parent="HUDRoot/SafeArea/TopRow/TimerCenter" instance=ExtResource("3_timer")]
+
+[node name="ObjectivePanel" type="PanelContainer" parent="HUDRoot/SafeArea/TopRow"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="HUDRoot/SafeArea/TopRow/ObjectivePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="HUDRoot/SafeArea/TopRow/ObjectivePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="HUDRoot/SafeArea/TopRow/ObjectivePanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.73, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "今日任务"
+
+[node name="ObjectiveText" type="Label" parent="HUDRoot/SafeArea/TopRow/ObjectivePanel/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "让牛和马一起到达公司"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EscHint" type="Label" parent="HUDRoot/SafeArea/TopRow/ObjectivePanel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.61, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "Esc 暂停 · 长按 T 回检查点"
+horizontal_alignment = 2
+
+[node name="CheckpointToast" type="PanelContainer" parent="HUDRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 410.0
+offset_top = 182.0
+offset_right = -410.0
+offset_bottom = 236.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="CheckpointLabel" type="Label" parent="HUDRoot/CheckpointToast"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63, 0.93, 0.65, 1)
+theme_override_font_sizes/font_size = 18
+text = "检查点已激活"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]
+unique_name_in_owner = true
+
+[node name="ResultOverlay" parent="." instance=ExtResource("5_result")]
+unique_name_in_owner = true
+
+[node name="SettingsPanel" parent="." instance=ExtResource("6_settings")]
+unique_name_in_owner = true
+
+[node name="TutorialOverlay" parent="." instance=ExtResource("7_tutorial")]
+unique_name_in_owner = true
